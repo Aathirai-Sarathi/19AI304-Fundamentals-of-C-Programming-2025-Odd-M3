@@ -28,7 +28,29 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int decimal, binary = 0, place = 1;
+    
+    printf("Enter a decimal number: ");
+    scanf("%d", &decimal);
+    
+    int temp = decimal;
+    
+    while(temp > 0) {
+        binary = binary + (temp % 2) * place;
+        temp = temp / 2;
+        place = place * 10;
+    }
+    
+    printf("Binary equivalent: %d\n", binary);
+    
+    return 0;
+}
 # Output:
+<img width="472" height="225" alt="image" src="https://github.com/user-attachments/assets/1be4bf47-000a-4d8e-982b-74ffe14a166d" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +89,74 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int rows, cols;
+    
+    printf("Enter number of rows: ");
+    scanf("%d", &rows);
+    printf("Enter number of columns: ");
+    scanf("%d", &cols);
+    
+    int matrix[rows][cols];
+    
+    printf("Enter matrix elements:\n");
+    for(int i = 0; i < rows; i++) {
+        printf("Row %d: ", i + 1);
+        for(int j = 0; j < cols; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+    
+    printf("\nThe matrix:\n");
+    for(int i = 0; i < rows; i++) {
+        for(int j = 0; j < cols; j++) {
+            printf("%4d", matrix[i][j]);
+        }
+        printf("\n");
+    }
+    
+    int saddleFound = 0;
+    
+    for(int i = 0; i < rows; i++) {
+        for(int j = 0; j < cols; j++) {
+            int current = matrix[i][j];
+            int isMinInRow = 1;
+            int isMaxInCol = 1;
+            
+            for(int c = 0; c < cols; c++) {
+                if(matrix[i][c] < current) {
+                    isMinInRow = 0;
+                    break;
+                }
+            }
+            
+            for(int r = 0; r < rows; r++) {
+                if(matrix[r][j] > current) {
+                    isMaxInCol = 0;
+                    break;
+                }
+            }
+            
+            if(isMinInRow && isMaxInCol) {
+                printf("\nSaddle Point Found!\n");
+                printf("Element: %d\n", current);
+                printf("Position: (%d, %d)\n", i + 1, j + 1);
+                saddleFound = 1;
+            }
+        }
+    }
+    
+    if(!saddleFound) {
+        printf("\nNo saddle point exists.\n");
+    }
+    
+    return 0;
+}
 # Output:
+<img width="436" height="821" alt="image" src="https://github.com/user-attachments/assets/22a48426-485b-4984-a9cc-6c88ddb8b716" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -101,7 +190,44 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main()
+{
+    char s[100], d[100]; // s = original string, d = reversed string
+    int i, j, length = 0;
+
+    // Step 4: Read the string (including spaces)
+    printf("Enter a string: ");
+    scanf("%[^\n]s", s);
+
+    // Step 5: Find length of the string
+    while (s[length] != '\0')
+    {
+        length++;
+    }
+
+    // Step 6: Initialize counter for reversed string
+    j = 0;
+
+    // Step 7: Copy characters in reverse order
+    for (i = length - 1; i >= 0; i--)
+    {
+        d[j] = s[i];
+        j++;
+    }
+
+    // Step 8: Terminate the reversed string
+    d[j] = '\0';
+
+    // Step 9: Print the reversed string
+    printf("Reversed string: %s\n", d);
+
+    return 0;
+}
 # Output:
+<img width="355" height="276" alt="image" src="https://github.com/user-attachments/assets/8e351c6c-2c8f-44b1-afc9-f3e1be3c31ac" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -135,7 +261,45 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char s[100];
+    int visited[256] = {0}; // To mark counted characters
+    int i, j, n, count;
+
+    // Step 4: Read the string
+    printf("Enter a string: ");
+    scanf("%[^\n]", s);
+
+    // Step 5: Calculate length
+    n = strlen(s);
+
+    // Step 6: Count frequency of each character
+    printf("Character frequencies:\n");
+    for (i = 0; i < n; i++)
+    {
+        if (visited[(unsigned char)s[i]] == 0) // If not yet counted
+        {
+            count = 0;
+            for (j = 0; j < n; j++)
+            {
+                if (s[i] == s[j])
+                    count++;
+            }
+            printf("%c: %d\n", s[i], count);
+            visited[(unsigned char)s[i]] = 1; // Mark as counted
+        }
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="451" height="395" alt="image" src="https://github.com/user-attachments/assets/515566da-4ff2-4db4-8bef-b88fd34b7575" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -169,7 +333,72 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char str[200];
+    char words[50][50]; // Supports up to 50 words of 50 chars each
+    int i = 0, j = 0, k = 0, wordCount = 0;
+
+    // Step 4: Read input string
+    printf("Enter a string: ");
+    scanf("%[^\n]s", str);
+
+    // Step 5: Split string into words
+    while (str[i] != '\0')
+    {
+        if (str[i] != ' ')
+        {
+            words[wordCount][j++] = str[i];
+        }
+        else
+        {
+            if (j != 0) // End of a word
+            {
+                words[wordCount][j] = '\0';
+                wordCount++;
+                j = 0;
+            }
+        }
+        i++;
+    }
+    if (j != 0) // Last word
+    {
+        words[wordCount][j] = '\0';
+        wordCount++;
+    }
+
+    // Step 6: Remove duplicates
+    for (i = 0; i < wordCount; i++)
+    {
+        if (words[i][0] == '\0') // Already marked
+            continue;
+        for (j = i + 1; j < wordCount; j++)
+        {
+            if (strcmp(words[i], words[j]) == 0)
+            {
+                words[j][0] = '\0'; // Mark duplicate
+            }
+        }
+    }
+
+    // Step 7: Print unique words
+    printf("String with unique words: ");
+    for (i = 0; i < wordCount; i++)
+    {
+        if (words[i][0] != '\0')
+            printf("%s ", words[i]);
+    }
+    printf("\n");
+
+    return 0;
+}
+
 # Output:
+<img width="375" height="316" alt="image" src="https://github.com/user-attachments/assets/76994cee-c6b4-4e1d-ab4a-c6ec3487689f" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
